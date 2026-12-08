@@ -1,4 +1,5 @@
 #!/bin/bash
+# Change to `ash` if running on OpenWrt.
 
 if [ "$(id -u)" -ne 0 ]; then
 	echo "Usage: sudo $0"
