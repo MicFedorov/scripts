@@ -16,8 +16,8 @@ cur_kernel=$(uname -r)
 if   command -v dnf 	>/dev/null 2>&1; then
 	echo "Using DNF (alma|rhel|fedora|centos|rocky)"
 	dnf update -y
-	if command -v needs-restarting 	>/dev/null 2>%1; then
-		if ! needs-restarting -r	>/dev/null 2>%1; then
+	if command -v needs-restarting 	>/dev/null 2>&1; then
+		if ! needs-restarting -r	>/dev/null 2>&1; then
 			need_reboot=1
 		fi
 	else
@@ -58,7 +58,11 @@ else
 	echo "UGH! Me no know this cave - unknown distro!"
 fi
 if [ "$need_reboot" -eq 1 ]; then
-	echo "UGH! New kernel forged - kick the chopper to reboot!"
+	echo "UGH! New kernel forged!"
+	echo
+	echo "Kick the chopper to reboot!"
 else
-	echo "UGH! Smooth flight - kernel stays sharp, no reboot required."
+	echo "UGH! Smooth flight - kernel stays sharp!"
+	echo
+	echo "No reboot required."
 fi
