@@ -1,9 +1,9 @@
 #!/bin/bash
 # Change to `ash` if running on OpenWrt.
 
-echo "UGH v 0.1 2026-12-23"
-echo "The stone age pedal-powered wooden copter-wrapper to update any distro and check for rebots due to update colonel."
-echo "UGH! Doesn't do yum - cavermen eat raw dnf, apt, apk, opkg, rpm, uname and ls."
+echo "UGH v0.1 2026-12-23"
+echo "The stone-age pedal-powered wooden copter-wrapper to update any distro and check for reboots due to an updated colonel."
+echo "UGH! Doesn't do yum - cavemen eat raw dnf, apt, apk, opkg, rpm, uname and ls."
 
 if [ "$(id -u)" -ne 0 ]; then
 	echo "Usage: sudo $0"
