@@ -1,6 +1,10 @@
 #!/bin/bash
 # Change to `ash` if running on OpenWrt.
 
+echo "UGH v 0.1 2026-12-23"
+echo "The stone age pedal-powered wooden copter-wrapper to update any distro and check for rebots due to update colonel."
+echo "UGH! Doesn't do yum - cavermen eat raw dnf, apt, apk, opkg, rpm, uname and ls."
+
 if [ "$(id -u)" -ne 0 ]; then
 	echo "Usage: sudo $0"
 	exit 1
@@ -23,11 +27,13 @@ if   command -v dnf 	>/dev/null 2>&1; then
 			need_reboot=1
 		fi
 	fi
+
 elif command -v apt 	>/dev/null 2>&1; then
 	echo "Using APT (ubuntu|debian)"
 	apt update
 	apt upgrade -y
-	if [ -f /var/run/reboot-required ]; then
+	last_kernel=$(ls -1 /boot/vmlinuz-* 2>/dev/null | sed 's|.*/vmlinuz-||' | sort -V | tail -n 1)
+	if [ -f /var/run/reboot-required ] || { [ -n "$last_kernel" ] && [ "$cur_kernel" != "$last_kernel" ]; }; then
 		need_reboot=1
 	fi
 elif command -v apk 	>/dev/null 2>&1; then
@@ -49,10 +55,10 @@ elif command -v opkg 	>/dev/null 2>&1; then
 		need_reboot=1
 	fi
 else
-	echo "Unknow distributiv"
+	echo "UGH! Me no know this cave - unknown distro!"
 fi
 if [ "$need_reboot" -eq 1 ]; then
-	echo "Need reboot!"
+	echo "UGH! New kernel forged - kick the chopper to reboot!"
 else
-	echo "Well done."
+	echo "UGH! Smooth flight - kernel stays sharp, no reboot required."
 fi
